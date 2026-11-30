@@ -1,0 +1,17 @@
+{
+  "name": "digital-marketing-programming",
+  "version": "1.0.0",
+  "private": true,
+  "description": "국민대학교 경영대학원 디지털마케팅MBA 디지털마케팅프로그래밍 Slidev 강의안",
+  "scripts": {
+    "slidev": "slidev",
+    "dev": "node scripts/slidev.mjs dev",
+    "build": "node scripts/slidev.mjs build",
+    "export": "node scripts/slidev.mjs export"
+  },
+  "devDependencies": {
+    "@slidev/cli": "^53.2.1",
+    "@slidev/theme-default": "^0.25.0",
+    "playwright-chromium": "^1.65.1"
+  }
+}
