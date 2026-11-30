@@ -1,0 +1,19 @@
+{
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/dist/**": true,
+    "**/exports/**": true,
+    "**/.slidev/**": true,
+    "**/.vite/**": true,
+    "**/.git/objects/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/dist": true,
+    "**/exports": true,
+    "**/slides/**/node_modules": true
+  },
+  "files.exclude": {
+    "**/slides/**/node_modules": true
+  }
+}
