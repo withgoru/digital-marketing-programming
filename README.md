@@ -34,6 +34,7 @@
 
 - [syllabus.md](./syllabus.md) — 15주 상세 강의 계획서 및 생성형 AI 활용 정책 (단일 진실 공급원, SSOT)
 - [AGENTS.md](./AGENTS.md) — Slidev 교안 제작 지침 및 검수 체크리스트
+- [docs/midterm-spec-template.md](./docs/midterm-spec-template.md) — 중간 프로젝트(Linktree 웹페이지) 요구사항정의서(스펙시트) 양식
 - [docs/midterm-report-template.md](./docs/midterm-report-template.md) — 중간 프로젝트(Linktree 웹페이지) AI 활용 내역 및 웹 표준·접근성 검증 보고서 양식·루브릭
 
 ---
@@ -48,6 +49,7 @@
 ├── scripts/
 │   └── slidev.mjs                    # 주차별 dev / build / export 헬퍼 스크립트
 ├── docs/
+│   ├── midterm-spec-template.md      # 중간 프로젝트 요구사항정의서(스펙시트) 양식
 │   └── midterm-report-template.md    # 중간 프로젝트 보고서 양식 & 평가 루브릭
 ├── slides/                           # 주차별 Slidev 교안 (week01 ~ week14)
 ├── demos/                            # 교수자 라이브 시연용 HTML/CSS/JS 예제

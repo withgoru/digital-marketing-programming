@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync } from 'node:fs';
+import { existsSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -71,6 +71,7 @@ if (command === 'dev') {
   slidevArgs = [entryRelPath, ...extraArgs];
 } else if (command === 'build') {
   const outDir = path.resolve(rootDir, 'dist', weekName);
+  rmSync(outDir, { recursive: true, force: true });
   slidevArgs = ['build', entryRelPath, '--out', outDir, ...extraArgs];
 } else {
   const exportsDir = path.resolve(rootDir, 'exports');

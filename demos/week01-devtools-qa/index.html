@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 봄학기 마케팅 웨비나 — DevTools QA 시연 페이지</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --secondary-bg: #e2e8f0;
+      --border: #cbd5e1;
+      --warning-bg: #fef3c7;
+      --warning-text: #78350f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #dbeafe;
+      color: #1e3a8a;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 1.85rem;
+      line-height: 1.3;
+    }
+
+    .lead {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .banner-box {
+      border: 2px dashed var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      background-color: #f1f5f9;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .banner-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      color: #991b1b;
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #0f172a;
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-bg);
+      color: var(--text);
+      border-color: #94a3b8;
+    }
+
+    .btn-secondary:hover {
+      background-color: #cbd5e1;
+    }
+
+    .status-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background-color: var(--warning-bg);
+      color: var(--warning-text);
+      font-size: 0.95rem;
+      min-height: 48px;
+    }
+
+    .guide {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .guide h2 {
+      font-size: 1.05rem;
+      color: var(--text);
+      margin: 0 0 8px;
+    }
+
+    .guide ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.45rem;
+      }
+
+      .actions {
+        flex-direction: column;
+      }
+
+      button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <!--
+      [시연 포인트 1: Elements 패널]
+      - DevTools 요소 선택 아이콘으로 아래 <section>과 data-campaign 속성을 확인합니다.
+      - 마케터는 캠페인 식별자(data-campaign)와 버튼 텍스트·스타일이 기획서와 일치하는지 검사합니다.
+    -->
+    <section class="card" data-campaign="spring-mba-2026">
+      <span class="badge">KMU Digital Marketing MBA · 1주차 시연용</span>
+      <h1>2026 봄학기 퍼포먼스 마케팅 무료 웨비나</h1>
+      <p class="lead">
+        랜딩페이지 QA(품질 보증) 시연을 위해 제작된 샘플 페이지입니다.
+        화면에서는 멀쩡해 보여도 내부 코드와 네트워크 요청에는 결함이 숨어 있을 수 있습니다.
+      </p>
+
+      <!--
+        [시연 포인트 3-A: Network 패널 초기 로드 404 & 대체 텍스트]
+        - 존재하지 않는 이미지 경로(./assets/missing-promo-banner.png)를 요청하여
+          페이지 열림과 동시에 Network 탭에 404(실패) 기록을 남깁니다.
+        - 이미지가 깨졌을 때 alt 텍스트가 화면에 어떻게 노출되는지도 함께 확인합니다.
+      -->
+      <div class="banner-box">
+        <img
+          src="./assets/missing-promo-banner.png"
+          alt="2026 봄학기 디지털마케팅MBA 프로모션 배너 (시연용 404 이미지)"
+        />
+      </div>
+
+      <div class="actions">
+        <!--
+          [시연 포인트 2: Console 패널 ReferenceError]
+          - 클릭 시 정의되지 않은 트래킹 함수(trackMarketingConversion)를 호출해
+            Console 탭에 빨간색 ReferenceError를 발생시킵니다.
+        -->
+        <button id="newsletter-btn" class="btn-primary" type="button">
+          무료 뉴스레터 구독 신청
+        </button>
+
+        <!--
+          [시연 포인트 3-B: Network 패널 API 404]
+          - 클릭 시 존재하지 않는 ./api/coupon-2026.json을 fetch()로 호출해
+            Network 탭에 404 응답을 발생시킵니다.
+        -->
+        <button id="coupon-btn" class="btn-secondary" type="button">
+          프로모션 쿠폰 확인
+        </button>
+      </div>
+
+      <div id="status-message" class="status-box" role="status" aria-live="polite">
+        안내: 버튼을 클릭한 뒤 DevTools의 Console 탭과 Network 탭 변화를 관찰하세요.
+      </div>
+
+      <aside class="guide">
+        <h2>교수자 라이브 시연 체크포인트</h2>
+        <ul>
+          <li><strong>Elements:</strong> <code>data-campaign="spring-mba-2026"</code> 속성 및 제목 텍스트 실시간 수정 시연</li>
+          <li><strong>Console:</strong> 「무료 뉴스레터 구독 신청」 클릭 → <code>ReferenceError</code> 발생 위치(파일·줄 번호) 해독</li>
+          <li><strong>Network:</strong> 초기 배너 이미지 404 확인 후 「프로모션 쿠폰 확인」 클릭 → <code>coupon-2026.json</code> 404 확인</li>
+          <li><strong>Device Toolbar:</strong> 모바일(375px) 뷰 전환 시 버튼 세로 정렬 반응형 동작 확인</li>
+        </ul>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const newsletterBtn = document.getElementById('newsletter-btn');
+    const couponBtn = document.getElementById('coupon-btn');
+    const statusMessage = document.getElementById('status-message');
+
+    // [의도적 결함 1] 외부 마케팅 트래킹 스크립트가 누락되어 함수가 정의되지 않은 상태 재현
+    newsletterBtn.addEventListener('click', () => {
+      statusMessage.textContent =
+        '구독 요청을 처리 중입니다... (Console 탭에서 ReferenceError 발생 여부를 확인하세요)';
+      trackMarketingConversion('lead_submit');
+    });
+
+    // [의도적 결함 2] 잘못된 API 엔드포인트 경로로 인한 404 Not Found 재현
+    couponBtn.addEventListener('click', async () => {
+      statusMessage.textContent = '쿠폰 정보를 조회 중입니다... (Network 탭 확인)';
+      try {
+        const response = await fetch('./api/coupon-2026.json');
+        if (!response.ok) {
+          statusMessage.textContent =
+            `쿠폰 조회 실패 (HTTP ${response.status}) — Network 탭에서 404 요청을 확인하세요.`;
+          return;
+        }
+        const data = await response.json();
+        statusMessage.textContent = `발급된 쿠폰 코드: ${data.code}`;
+      } catch (error) {
+        statusMessage.textContent =
+          '쿠폰 요청 중 네트워크 오류가 발생했습니다. Network 탭과 Console 탭을 확인하세요.';
+        console.error('쿠폰 API 요청 실패:', error);
+      }
+    });
+  </script>
+</body>
+</html>
